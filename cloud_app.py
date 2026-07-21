@@ -3,8 +3,11 @@ import os
 import shutil
 import time
 import urllib.parse
+import uuid
+from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Lock
 
 import app
 
@@ -12,6 +15,9 @@ import app
 BASE = Path(__file__).resolve().parent
 ZIP_DIR = BASE / "output" / "_zips"
 APP_PASSWORD = os.environ.get("CAROUSEL_PASSWORD", "viralizer123")
+JOBS = {}
+JOBS_LOCK = Lock()
+EXECUTOR = ThreadPoolExecutor(max_workers=int(os.environ.get("CAROUSEL_WORKERS", "1")))
 
 
 def page(title, body):
@@ -77,11 +83,96 @@ def safe_zip_path(name):
     return candidate if candidate.exists() else None
 
 
+def update_job(job_id, **values):
+    with JOBS_LOCK:
+        if job_id in JOBS:
+            JOBS[job_id].update(values)
+
+
+def get_job(job_id):
+    with JOBS_LOCK:
+        return JOBS.get(job_id, {}).copy()
+
+
+def run_job(job_id, input_path, batch_name, make_resizes):
+    update_job(job_id, status="running", message="Creating cards. This can take several minutes.")
+    try:
+        output, resize_output, counts, _logs = app.create_cards(input_path, batch_name, make_resizes)
+        main_zip = make_zip(output)
+        resize_zip = make_zip(resize_output) if resize_output else None
+        update_job(
+            job_id,
+            status="done",
+            message="Cards created.",
+            counts=counts,
+            main_zip=main_zip.name,
+            resize_zip=resize_zip.name if resize_zip else "",
+        )
+    except Exception as exc:
+        update_job(job_id, status="error", message=str(exc))
+
+
+def job_page(job_id):
+    job = get_job(job_id)
+    if not job:
+        return page("Job not found", '<h1 class="error">Job not found</h1><p><a href="/">Go back</a></p>')
+    status = job.get("status", "queued")
+    message = html.escape(job.get("message", "Queued."))
+    refresh = '<meta http-equiv="refresh" content="5">' if status in {"queued", "running"} else ""
+    stats = ""
+    if job.get("counts"):
+        stats = '<div class="grid">' + "".join(
+            f'<div class="stat"><b>{count}</b>{html.escape(platform)}</div>'
+            for platform, count in sorted(job["counts"].items())
+        ) + "</div>"
+    links = ""
+    if status == "done":
+        links = f'<p><a class="button" href="/download?zip={urllib.parse.quote(job["main_zip"])}">Download cards ZIP</a></p>'
+        if job.get("resize_zip"):
+            links += f'<p><a class="button" href="/download?zip={urllib.parse.quote(job["resize_zip"])}">Download resized cards ZIP</a></p>'
+    return f"""<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {refresh}
+  <title>Carousel Job</title>
+  <style>
+    body {{ margin:0; font-family: Arial, sans-serif; background:#08111f; color:#fff; }}
+    .wrap {{ max-width: 860px; margin: 0 auto; padding: 48px 24px; }}
+    .panel {{ background:#0d1b2f; border:1px solid #1b7cff; border-radius:14px; padding:28px; box-shadow:0 0 32px rgba(0,160,255,.18); }}
+    h1 {{ margin:0 0 10px; font-size:34px; }}
+    p {{ color:#bcd1ea; line-height:1.5; }}
+    .button {{ display:inline-block; border:0; border-radius:10px; background:#00c2ff; color:#00111f; padding:14px 22px; font-weight:800; text-decoration:none; margin:8px 8px 8px 0; }}
+    .success {{ color:#6fffc2; font-weight:700; }}
+    .error {{ color:#ff8585; font-weight:700; white-space:pre-wrap; }}
+    .grid {{ display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin-top:18px; }}
+    .stat {{ background:#07101d; border:1px solid #244967; border-radius:10px; padding:14px; }}
+    .stat b {{ display:block; font-size:24px; }}
+    a {{ color:#67d9ff; }}
+    code {{ background:#07101d; padding:2px 6px; border-radius:5px; }}
+  </style>
+</head>
+<body><div class="wrap"><div class="panel">
+  <h1>Card Job: {html.escape(status.upper())}</h1>
+  <p>{message}</p>
+  <p>Job ID: <code>{html.escape(job_id)}</code></p>
+  {links}
+  {stats}
+  <p><a href="/">Create another batch</a></p>
+</div></div></body>
+</html>"""
+
+
 class CloudHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         if parsed.path == "/download":
             self.download(parsed.query)
+            return
+        if parsed.path == "/job":
+            params = urllib.parse.parse_qs(parsed.query)
+            self.html(job_page(params.get("id", [""])[0]))
             return
         self.html(index_page())
 
@@ -103,30 +194,18 @@ class CloudHandler(BaseHTTPRequestHandler):
         saved_input = app.INPUT_DIR / f"{int(time.time())}_{app.slug(file_name)}.xlsx"
         saved_input.write_bytes(file_bytes)
 
-        try:
-            output, resize_output, counts, _logs = app.create_cards(
-                saved_input,
-                fields.get("batch", ""),
-                fields.get("resize") == "yes",
-            )
-            main_zip = make_zip(output)
-            resize_zip = make_zip(resize_output) if resize_output else None
-            stats = "".join(
-                f'<div class="stat"><b>{count}</b>{html.escape(platform)}</div>'
-                for platform, count in sorted(counts.items())
-            )
-            resize_link = ""
-            if resize_zip:
-                resize_link = f'<p><a class="button" href="/download?zip={urllib.parse.quote(resize_zip.name)}">Download resized cards ZIP</a></p>'
-            self.html(page("Cards created", f"""
-<h1 class="success">Cards created</h1>
-<p><a class="button" href="/download?zip={urllib.parse.quote(main_zip.name)}">Download cards ZIP</a></p>
-{resize_link}
-<div class="grid">{stats}</div>
-<p><a href="/">Create another batch</a></p>
-"""))
-        except Exception as exc:
-            self.html(page("Error", f'<h1 class="error">Could not create cards</h1><p class="error">{html.escape(str(exc))}</p><p><a href="/">Go back</a></p>'), status=500)
+        job_id = uuid.uuid4().hex[:12]
+        with JOBS_LOCK:
+            JOBS[job_id] = {
+                "status": "queued",
+                "message": "Upload received. Waiting to start.",
+                "created": time.time(),
+                "counts": {},
+            }
+        EXECUTOR.submit(run_job, job_id, saved_input, fields.get("batch", ""), fields.get("resize") == "yes")
+        self.send_response(303)
+        self.send_header("Location", f"/job?id={job_id}")
+        self.end_headers()
 
     def download(self, query):
         params = urllib.parse.parse_qs(query)
