@@ -1,0 +1,8 @@
+output/
+input/
+_work/
+tools/cloudflared.exe
+cpanel_php_app/vendor/
+__pycache__/
+*.pyc
+*.zip

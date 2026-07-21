@@ -1,0 +1,73 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="{{style_href}}" />
+</head>
+<body>
+<main class="facebook-card">
+  <header class="topbar">
+    <div class="facebook-brand"><span>f</span><strong>Facebook</strong></div>
+    <div class="logo"><img src="{{logo_src}}" alt="Viralizer.ai" /></div>
+  </header>
+
+  <section class="banner">
+    {{banner_img}}
+    <div class="banner-shade"></div>
+  </section>
+
+  <section class="profile-section">
+    <div class="profile-ring">
+      <div class="profile">{{profile_img}}</div>
+    </div>
+    <div class="identity">
+      <div class="name-row">
+        <h1>{{creator_name}}</h1>
+        <span class="verified">&#10003;</span>
+      </div>
+      <div class="handle">{{handle}}</div>
+    </div>
+  </section>
+
+  <section class="metrics-panel">
+    <article class="metric">
+      <div class="metric-value">{{followers}}</div>
+      <div class="metric-title">Followers</div>
+    </article>
+    <article class="metric">
+      <div class="metric-value">{{top_percent}}</div>
+      <div class="metric-title">Top %</div>
+    </article>
+    <article class="metric">
+      <div class="metric-value">{{viral_rank}}</div>
+      <div class="metric-title">Viral Rank</div>
+    </article>
+  </section>
+
+  <section class="badge-panel {{badge_style_class}}">
+    <div class="badge-copy">
+      <h2>{{badge_title}}</h2>
+      <h3>{{badge_description}}</h3>
+      <p>{{badge_body}}</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div><span class="shield"></span>Data analysed by <b>Viralizer.ai</b></div>
+    <i></i>
+    <div class="card-date">02 Jul 2026</div>
+    <i></i>
+    <div><span class="sparkle">&#10022;</span>* Viral Rank Changes Daily</div>
+  </footer>
+</main>
+<script>
+  document.querySelectorAll('.identity h1').forEach((el) => {
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth && size > 24) {
+      size -= 1;
+      el.style.fontSize = `${size}px`;
+    }
+  });
+</script>
+</body>
+</html>

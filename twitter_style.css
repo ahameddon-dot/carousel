@@ -1,0 +1,109 @@
+@import url("./linkedin_style.css");
+
+html,
+body {
+  background: #050505;
+}
+
+.twitter-card {
+  background:
+    radial-gradient(circle at 20% 12%, rgba(29, 155, 240, .18), transparent 25%),
+    radial-gradient(circle at 88% 76%, rgba(125, 211, 252, .12), transparent 26%),
+    linear-gradient(145deg, #050505 0%, #0b0d0f 50%, #14171A 100%);
+  border-color: #1D9BF0;
+  box-shadow: 0 0 24px rgba(29, 155, 240, .58), inset 0 0 38px rgba(255, 255, 255, .06);
+}
+
+.twitter-card::before {
+  border-color: rgba(125, 211, 252, .18);
+}
+
+.twitter-brand {
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(29, 155, 240, .42);
+}
+
+.twitter-brand span {
+  background: linear-gradient(135deg, #050505, #14171A);
+  border: 1.5px solid rgba(255, 255, 255, .78);
+  box-shadow: 0 0 24px rgba(29, 155, 240, .62);
+  color: #ffffff;
+  font-size: 31px;
+}
+
+.twitter-card .logo img {
+  filter: drop-shadow(0 0 10px rgba(29, 155, 240, .28));
+}
+
+.twitter-card .banner {
+  border-color: rgba(29, 155, 240, .48);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .08), rgba(5, 5, 5, .96)),
+    radial-gradient(circle at 70% 32%, rgba(29, 155, 240, .22), transparent 28%);
+  box-shadow: 0 0 26px rgba(29, 155, 240, .20);
+}
+
+.twitter-card .banner-shade {
+  background:
+    linear-gradient(180deg, rgba(5, 5, 5, .08), rgba(5, 5, 5, .72) 88%),
+    linear-gradient(90deg, rgba(5, 5, 5, .66), transparent 55%, rgba(29, 155, 240, .20));
+}
+
+.twitter-card .profile-ring {
+  border-color: #ffffff;
+  background: #080a0d;
+  box-shadow: 0 0 0 6px #1D9BF0, 0 0 34px rgba(29, 155, 240, .74), 0 0 68px rgba(125, 211, 252, .34);
+}
+
+.twitter-card .verified,
+.twitter-card .categories b {
+  background: linear-gradient(135deg, #1D9BF0, #7DD3FC);
+  box-shadow: 0 0 18px rgba(29, 155, 240, .68);
+}
+
+.twitter-card .handle,
+.twitter-card .metric-title,
+.twitter-card .badge-copy h2,
+.twitter-card .insight-copy h2,
+.twitter-card .hashtags-panel h2,
+.twitter-card .footer b,
+.twitter-card .hashtag strong {
+  color: #7DD3FC;
+}
+
+.twitter-card .metrics-panel,
+.twitter-card .badge-panel,
+.twitter-card .insight-panel,
+.twitter-card .hashtags-panel {
+  border-color: rgba(29, 155, 240, .58);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(5, 5, 5, .88) 34%, rgba(20, 23, 26, .76));
+  box-shadow: 0 0 22px rgba(29, 155, 240, .18), inset 0 0 32px rgba(255, 255, 255, .04);
+}
+
+.twitter-card .metric + .metric {
+  border-left-color: rgba(29, 155, 240, .44);
+}
+
+.twitter-card .metric-value {
+  color: #ffffff;
+  text-shadow: 0 0 18px rgba(29, 155, 240, .38);
+}
+
+.twitter-card .badge-panel {
+  border-color: rgba(125, 211, 252, .72);
+  background:
+    radial-gradient(circle at 18% 50%, rgba(29, 155, 240, .20), transparent 28%),
+    linear-gradient(110deg, rgba(29, 155, 240, .28), rgba(5, 5, 5, .92) 48%, rgba(20, 23, 26, .82));
+}
+
+.twitter-card .badge-copy p {
+  color: #d9f3ff;
+}
+
+.twitter-card .hashtag {
+  border-color: rgba(29, 155, 240, .72);
+}
+
+.twitter-card .footer i {
+  background: rgba(125, 211, 252, .34);
+}

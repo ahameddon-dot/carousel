@@ -1,0 +1,137 @@
+@import url("./instagram_style.css");
+
+html,
+body {
+  background: #050005;
+}
+
+.tiktok-card {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(0, 242, 234, .18), transparent 25%),
+    radial-gradient(circle at 90% 78%, rgba(255, 0, 80, .17), transparent 25%),
+    linear-gradient(145deg, #050005 0%, #111111 50%, #050005 100%);
+  border-color: #00F2EA;
+  box-shadow: 0 0 24px rgba(0, 242, 234, .60), inset 0 0 38px rgba(255, 0, 80, .08);
+}
+
+.tiktok-card::before {
+  border-color: rgba(255, 0, 80, .20);
+}
+
+.tiktok-brand {
+  color: #ffffff;
+  text-shadow: 1px 0 0 rgba(255, 0, 80, .55), -1px 0 0 rgba(0, 242, 234, .55), 0 0 12px rgba(0, 242, 234, .22);
+}
+
+.tiktok-brand span {
+  border-radius: 14px;
+  background: linear-gradient(135deg, #00F2EA 0%, #111111 48%, #FF0050 100%);
+  box-shadow: 0 0 24px rgba(0, 242, 234, .62), 0 0 20px rgba(255, 0, 80, .34);
+}
+
+.tiktok-brand span::before {
+  content: "♪";
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  color: #ffffff;
+  font-size: 35px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.tiktok-brand span::after,
+.tiktok-brand span i {
+  display: none;
+}
+
+.tiktok-card .logo img {
+  filter: drop-shadow(0 0 10px rgba(0, 242, 234, .28));
+}
+
+.tiktok-card .banner {
+  border-color: rgba(0, 242, 234, .50);
+  background:
+    linear-gradient(135deg, rgba(0, 242, 234, .28), rgba(5, 0, 5, .96)),
+    radial-gradient(circle at 72% 32%, rgba(255, 0, 80, .22), transparent 28%);
+  box-shadow: 0 0 26px rgba(0, 242, 234, .20);
+}
+
+.tiktok-card .banner-shade {
+  background:
+    linear-gradient(180deg, rgba(5, 0, 5, .08), rgba(5, 0, 5, .70) 88%),
+    linear-gradient(90deg, rgba(0, 242, 234, .18), rgba(5, 0, 5, .04) 55%, rgba(255, 0, 80, .24));
+}
+
+.tiktok-card .profile-ring {
+  border-color: #ffffff;
+  background: #080608;
+  box-shadow: 0 0 0 6px #00F2EA, 0 0 34px rgba(0, 242, 234, .78), 0 0 68px rgba(255, 0, 80, .44);
+}
+
+.tiktok-card .verified {
+  background: linear-gradient(135deg, #00F2EA, #FF0050);
+  box-shadow: 0 0 18px rgba(0, 242, 234, .62);
+}
+
+.tiktok-card .handle,
+.tiktok-card .metric-title,
+.tiktok-card .insight-copy h2,
+.tiktok-card .hashtags-panel h2,
+.tiktok-card .footer b {
+  color: #00F2EA;
+}
+
+.tiktok-card .categories b {
+  background: #FF0050;
+  box-shadow: 0 0 12px #FF0050;
+}
+
+.tiktok-card .hashtag strong {
+  color: #FF0050;
+  text-shadow: 0 0 10px rgba(255, 0, 80, .56);
+}
+
+.tiktok-card .metrics-panel,
+.tiktok-card .badge-panel,
+.tiktok-card .insight-panel,
+.tiktok-card .hashtags-panel {
+  border-color: rgba(0, 242, 234, .58);
+  background: linear-gradient(180deg, rgba(0, 242, 234, .10), rgba(5, 0, 5, .88) 32%, rgba(17, 17, 17, .78));
+  box-shadow: 0 0 22px rgba(0, 242, 234, .18), inset 0 0 32px rgba(255, 0, 80, .05);
+}
+
+.tiktok-card .metric + .metric {
+  border-left-color: rgba(0, 242, 234, .48);
+}
+
+.tiktok-card .metric-value {
+  color: #ffffff;
+  text-shadow: 2px 0 0 rgba(255, 0, 80, .35), -2px 0 0 rgba(0, 242, 234, .35);
+}
+
+.tiktok-card .badge-panel {
+  border-color: rgba(255, 0, 80, .78);
+  background:
+    radial-gradient(circle at 18% 50%, rgba(0, 242, 234, .22), transparent 28%),
+    radial-gradient(circle at 88% 48%, rgba(255, 0, 80, .20), transparent 24%),
+    linear-gradient(110deg, rgba(0, 242, 234, .22), rgba(5, 0, 5, .92) 48%, rgba(255, 0, 80, .24));
+}
+
+.tiktok-card .badge-copy h2 {
+  color: #ffffff;
+  text-shadow: 2px 0 0 rgba(255, 0, 80, .55), -2px 0 0 rgba(0, 242, 234, .55);
+}
+
+.tiktok-card .badge-copy p {
+  color: #e7fffd;
+}
+
+.tiktok-card .hashtag {
+  border-color: rgba(0, 242, 234, .72);
+}
+
+.tiktok-card .footer i {
+  background: rgba(0, 242, 234, .34);
+}
